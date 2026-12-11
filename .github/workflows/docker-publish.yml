@@ -59,6 +59,9 @@ jobs:
       - name: Set up Docker Buildx
         if: steps.check.outputs.exists == 'false'
         uses: docker/setup-buildx-action@v3
+        with:
+          # Fresh runner: tearing the builder down only costs time.
+          cleanup: false
 
       - name: Build and push
         if: steps.check.outputs.exists == 'false'
